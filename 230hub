@@ -1,0 +1,81 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+player.CharacterAdded:Connect(function(char)
+	character = char
+	humanoid = char:WaitForChild("Humanoid")
+end)
+
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+
+-- ปุ่มวงกลมเปิดเมนู
+local openBtn = Instance.new("TextButton", gui)
+openBtn.Size = UDim2.new(0,80,0,80)
+openBtn.Position = UDim2.new(0,20,0.5,-40)
+openBtn.Text = "กระโดด"
+openBtn.BackgroundColor3 = Color3.fromRGB(255,140,0)
+openBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", openBtn).CornerRadius = UDim.new(1,0)
+
+-- เมนู
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0,220,0,170)
+frame.Position = UDim2.new(0.5,-110,0.5,-85)
+frame.BackgroundColor3 = Color3.fromRGB(60,60,60)
+frame.Visible = false
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0,8)
+
+openBtn.MouseButton1Click:Connect(function()
+	frame.Visible = not frame.Visible
+end)
+
+-- ปุ่มกระโดด
+local jumpBtn = Instance.new("TextButton", frame)
+jumpBtn.Size = UDim2.new(0.7,0,0,40)
+jumpBtn.Position = UDim2.new(0.15,0,0.2,0)
+jumpBtn.Text = "Jump: NO"
+jumpBtn.BackgroundColor3 = Color3.fromRGB(200,0,0)
+jumpBtn.TextColor3 = Color3.new(1,1,1)
+
+-- ปุ่มวิ่ง
+local speedBtn = Instance.new("TextButton", frame)
+speedBtn.Size = UDim2.new(0.7,0,0,40)
+speedBtn.Position = UDim2.new(0.15,0,0.6,0)
+speedBtn.Text = "Speed: NO"
+speedBtn.BackgroundColor3 = Color3.fromRGB(200,0,0)
+speedBtn.TextColor3 = Color3.new(1,1,1)
+
+local jumpOn = false
+local speedOn = false
+
+-- ระบบกระโดด
+jumpBtn.MouseButton1Click:Connect(function()
+	jumpOn = not jumpOn
+	
+	if jumpOn then
+		jumpBtn.Text = "กระโดดสูง: YES"
+		jumpBtn.BackgroundColor3 = Color3.fromRGB(0,200,0)
+		humanoid.UseJumpPower = false
+		humanoid.JumpHeight = 200
+	else
+		jumpBtn.Text = "กระโดดปกติ: NO"
+		jumpBtn.BackgroundColor3 = Color3.fromRGB(200,0,0)
+		humanoid.JumpHeight = 7.2
+	end
+end)
+
+-- ระบบวิ่ง
+speedBtn.MouseButton1Click:Connect(function()
+	speedOn = not speedOn
+	
+	if speedOn then
+		speedBtn.Text = "วิ่งเร็ว: YES"
+		speedBtn.BackgroundColor3 = Color3.fromRGB(0,200,0)
+		humanoid.WalkSpeed = 200
+	else
+		speedBtn.Text = "วิ่งปกติ: NO"
+		speedBtn.BackgroundColor3 = Color3.fromRGB(200,0,0)
+		humanoid.WalkSpeed = 16
+	end
+end
